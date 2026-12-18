@@ -51,11 +51,8 @@ fi
 
 
 echo modifying $pbxproj
-# sed -i '' $'s~COMPILER_INDEX_STORE_ENABLE = YES;~COMPILER_INDEX_STORE_ENABLE = NO;\\\n{CC_placeholder}\\\n{CXX_placeholder}~g' "$pbxproj"
-# sed -i '' "s~{CC_placeholder}~CC = ${clang_8};~g" "$pbxproj"
-# sed -i '' "s~{CXX_placeholder}~CPLUSPLUS = ${clang_8};~g" "$pbxproj"
 
-perl -i -pe 'BEGIN{undef $/;} s~(OTHER_LDFLAGS = \(.*?)\);~$1"-L{/path/to/xcode_lib_path}",\n"-lclang_rt.ios",\n"-lc++",\n);~smg' "$pbxproj"
+perl -i -pe 's~OTHER_LDFLAGS = \(~OTHER_LDFLAGS = (\n"-L{/path/to/xcode_lib_path}",\n"-lclang_rt.ios",\n"-lc++",~g' "$pbxproj"
 sed -i '' "s~{/path/to/xcode_lib_path}~${xcode_lib_path}~g" "$pbxproj"
 
 if [[ -z "$DECLANG_HOME" ]]; then
